@@ -1,7 +1,7 @@
 {
-	"name": "蒸 気 機",
-	"short_name": "蒸気機",
-	"description": "蒸汽波 - 虚拟信号风格化影像后期工具",
+	"name": "Steam Machine",
+	"short_name": "Steam Machine",
+	"description": "Vaporwave - Simulated Signal Photo Editor",
 	"display": "standalone",
 	"start_url": "/",
 	"theme_color": "#fff",

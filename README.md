@@ -1,27 +1,36 @@
-# 📹「 蒸 気 機 」虚拟信号风格化影像后期工具
+# 📹 Steam Machine — Vaporwave Image Editor
 
-通过抽象虚拟信号影像展现过程中的各种可能性、实现了九十年代影像风格的重现。
+Recreate the look of 1990s video by experimenting with simulated signal distortion.
 
-## 项目地址
+## Run the English edition
+
+Extract the archive. From the vaporwave folder, run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/ in a browser. Choose **Open Image**, drop or paste a photo, or select a sample. Try a preset, adjust the sliders, then choose **Export Image** to download a JPEG.
+
+The English edition includes Vue 2.6.11 and the original site's sample gallery. Editing and exporting work offline. The original analytics scripts and community features contact external services when online. Availability depends on those services and browser permissions.
+
+## Original project
+
 [https://lab.magiconch.com/vaporwave/](https://lab.magiconch.com/vaporwave/?from=github)
 
-## 为什么做
-这是一个寻找影像风格化手段的过程中整理出的产物，没找到理想的工具所以自己整了个轮子。
+## Why I built it
 
-旨在通过 **参数化**、**可视化** 来提升影像风格化的摸索效率。
+I made this while exploring ways to stylize photos. I couldn’t find the tool I wanted, so I built my own. **Adjustable controls** and a **live preview** make it faster to experiment with different looks.
 
-## 分享预设
-大家在摸索到理想的画面风格时，可以通过 **提交成为公共预设** 功能分享预设给大家。
+## Share a preset
 
-预设名称限制为 `/^[\u0800-\u9fa5]+$/` 四字中日文 ，提交的预设经审核通过即可显示。
+When you find a look you like, choose **Submit Public Preset** to share it. This uploads the current image as a preview. Approved presets appear in the public list.
 
-## 我有照片适合当例图
-欢迎把没有版权纠纷的影像作品授权我放在页面下缘
+The original project asks for four Chinese or Japanese characters. Its validation pattern is `/^[\u0800-\u9fa5]+$/`, which checks the character range but does not enforce length. Personal presets can also have English names in this edition.
 
-## 仓库
+## Have a photo for the sample gallery?
+
+If you own the rights, you’re welcome to authorize me to display your photo along the bottom of the editor. Use the sample upload link in the app.
+
+## Repository
+
 [https://github.com/itorr/vaporwave](https://github.com/itorr/vaporwave)
 
-## 参考资料
+## References
 
 https://www.html5rocks.com/en/tutorials/canvas/imagefilters/
 

@@ -109,9 +109,9 @@ const defaultStyle = {
 	shiftV: 0,
 
 
-	level: 4, //颜色断层
+	level: 4, //Color banding
 
-	interlaced: 0, //隔行扫描
+	interlaced: 0, //Interlacing
 	interlacedStrong:1,
 	interlacedLine:4,
 	interlacedLight:0,
@@ -141,8 +141,8 @@ const defaultStyle = {
 	ratio:1,
 
 
-	lightNoise:0, //明度噪声
-	darkNoise:0, //胶片噪声
+	lightNoise:0, //Luminance noise
+	darkNoise:0, //Film noise
 
 	fit:'cover',
 
@@ -167,7 +167,7 @@ const defaultStyle = {
 
 	wide:'4:3',
 
-	convoluteName:'右倾'
+	convoluteName:'\u53f3\u503e'
 
 };
 
@@ -186,6 +186,7 @@ const data = {
 	styles,
 	userStyles,
 	globalStyles:[],
+	imageCrossOrigin: location.protocol === "file:" ? null : "anonymous",
 	imageBaseURi:'captures/',//'https://image.magiconch.com/90s/captures/',
 	images
 };
@@ -242,7 +243,7 @@ const uploadImage = options =>{
 
 	const file = options.file;
 
-	if(!file.type.match(/^image\//)) return console.log(/文件类型不正确/,file);
+	if(!file.type.match(/^image\//)) return console.log(/Unsupported file type/,file);
 
 
 	const callback = options.callback;
@@ -270,12 +271,12 @@ const uploadImage = options =>{
 };
 
 const postStyle = ()=>{
-	const name = prompt('输入四字中日文滤镜名（务必是四个中日文字）\n提交预设会上传当前画面图像为预览');
+	const name = prompt('Enter a public preset name using exactly four Chinese or Japanese characters.\nSubmitting this preset uploads the current image as a preview.');
 
 	if(!name) return;
-	if(!isKanjiRegex.test(name.trim())) return alert('这不是四字中日文，请检查后重新提交');
+	if(!isKanjiRegex.test(name.trim())) return alert('Please use four Chinese or Japanese characters and try again.');
 
-	let author = prompt('输入作者信息（可留空）');
+	let author = prompt('Enter author details (optional)');
 
 	if(!author){
 		author = undefined;
@@ -296,7 +297,7 @@ const postStyle = ()=>{
 					author,
 					style
 				},()=>{
-					alert('感谢提交公共预设，审核通过即会在公共样式中出现。');
+					alert('Thanks for sharing! Your preset will appear in Public Presets once approved.');
 				});
 			}
 		});
@@ -305,7 +306,7 @@ const postStyle = ()=>{
 
 
 const uploadCapture = ()=>{
-	let author = prompt('输入作者信息（可留空）');
+	let author = prompt('Enter author details (optional)');
 
 	if(!author){
 		author = undefined;
@@ -320,7 +321,7 @@ const uploadCapture = ()=>{
 					src:r.imageURL,
 					author
 				},()=>{
-					alert('感谢提交样图，经过审核通过就有可能展示在界面上。');
+					alert('Thanks for submitting a sample! It may appear in the gallery after review.');
 				});
 			}
 		});
@@ -346,9 +347,9 @@ const app = new Vue({
 			this.vaporwave();
 		},
 		addStyle(){
-			const name = prompt('输入四字中日文滤镜名（务必是四个中日文字）');
-			if(!name) return;
-			if(!isKanjiRegex.test(name.trim())) return alert('这不是四字中日文，请检查后重新提交');
+			const name = prompt("Name your personal preset");
+			if(!name || !name.trim()) return;
+			if(/[\x00-\x1f]/.test(name)) return alert("Please enter a single line of text.");
 
 
 			const style = deepCopy(this.style);
@@ -362,7 +363,7 @@ const app = new Vue({
 			this.saveData();
 		},
 		removeUserStyle(style){
-			if(confirm('确定删除这条预设？删除后不可恢复')){
+			if(confirm('Delete this preset? This cannot be undone.')){
 				this.userStyles.splice(this.userStyles.indexOf(style),1);
 			}
 			this.saveData();

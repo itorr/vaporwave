@@ -1,6 +1,6 @@
 const styles = [
 	{
-		"name": "愈漸升溫",
+		"name": "Warming Up",
 		"shiftX": 6,
 		"shiftY": 4,
 		"shiftU": -15,
@@ -13,7 +13,7 @@ const styles = [
 		interlacedLight: .2,
 	},
 	{
-		"name": "灼熱苦夏",
+		"name": "Summer Heat",
 		"shiftX": 4,
 		"shiftY": 4,
 		"shiftU": -15,
@@ -26,7 +26,7 @@ const styles = [
 		watermark:true,
 	},
 	{
-		"name": "褪色老膠",
+		"name": "Faded Film",
 		"zoom": 1.05,
 		"shiftX": 4,
 		"shiftY": 4,
@@ -40,7 +40,7 @@ const styles = [
 		darkNoise: 40,
 	},
 	{
-		"name": "隔行掃描",
+		"name": "Interlaced",
 		"zoom": 2,
 		"light": 1,
 		"darkFade": 55,
@@ -59,7 +59,7 @@ const styles = [
 		border:3,
 	},
 	{
-		"name": "數字信號",
+		"name": "Digital Signal",
 		"zoom": 1,
 		"shiftX": 4,
 		"shiftY": 0,
@@ -72,11 +72,11 @@ const styles = [
 		fit:'contain'
 	},
 	// {
-	// 	name:'原始影像',
+	// 	name:'Original Image',
 	// 	none:true
 	// },
 	{
-		"name": "同步失敗",
+		"name": "Sync Lost",
 		"zoom": 3.15,
 		"shiftX": 20,
 		"shiftY": 14,
@@ -91,7 +91,7 @@ const styles = [
 		border:4,
 	},
 	{
-		"name": "信號沈默",
+		"name": "Silent Signal",
 		"zoom": 2,
 		"light": 1,
 		"shiftX": 4,
@@ -115,10 +115,10 @@ const styles = [
 		"vividU": 0.98,
 		"vividV": 0.97,
 		"quality": 0.4,
-		"name": "霓虹泛濫"
+		"name": "Neon Flood"
 	},
 	{
-		"name": "壹九零零",
+		"name": "1900",
 		"zoom": 1.1,
 		"light": 2.2,
 		"contrast": 0.5,
@@ -136,7 +136,7 @@ const styles = [
 		border:1,
 	},
 	{
-		"name": "顏色極端",
+		"name": "Extreme Color",
 		"zoom": 1,
 		"light": 1.06,
 		"contrast": 0,
@@ -168,7 +168,7 @@ const styles = [
 		"invertLight": true,
 		"quality": 0.35,
 		"ratio": 1.8,
-		"name": "顛倒黑白",
+		"name": "Negative",
 		darkNoise: 250,
 		fit:'contain',
 	},
@@ -191,7 +191,7 @@ const styles = [
 		"lightNoise": 123,
 		"darkNoise": 500,
 		"fit": "fill",
-		"name": "兩極色溫"
+		"name": "Hot and Cold"
 	},
 	{
 		"zoom": 1.2,
@@ -214,7 +214,7 @@ const styles = [
 		"darkNoise": 16,
 		"fit": "contain",
 		border:8,
-		"name": "影片光碟"
+		"name": "Video CD"
 	},
 	{
 		"zoom": 1.83,
@@ -236,7 +236,7 @@ const styles = [
 		"lightNoise": 0,
 		"darkNoise": 0,
 		"border": 3,
-		"name": "情迷東京"
+		"name": "Tokyo Crush"
 	},
 	{
 		"zoom": 1.1,
@@ -260,10 +260,10 @@ const styles = [
 		"darkNoise": 42,
 		"fit": "fill",
 		"border": 2.5,
-		"name": "鮮橙空氣"
+		"name": "Orange Air"
 	},
 	{
-		"name": "核爆夕陽",
+		"name": "Atomic Sunset",
 		"zoom": 1.58,
 		"light": 4,
 		"shiftX": 1,
@@ -283,7 +283,7 @@ const styles = [
 		"darkNoise": 179,
 	},
 	{
-		"name": "夜行生物",
+		"name": "Night Creatures",
 		"zoom": 1,
 		"light": 1,
 		"contrast": 1.02,
@@ -307,7 +307,7 @@ const styles = [
 		"border": 10,
 	},
 	{
-		"name": "藍調空氣",
+		"name": "Blue Haze",
 		"zoom": 1.44,
 		"light": 0.89,
 		"shiftX": 6,
@@ -326,7 +326,7 @@ const styles = [
 		"border": 1.4,
 	},
 	{
-		"name": "嬷嬷糜糜",
+		"name": "Momo Mimi",
 		"zoom": 1.57,
 		"light": 0.89,
 		"shiftX": 55,

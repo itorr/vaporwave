@@ -597,3 +597,18 @@ textarea{
 	background: var(--background-color);
 	outline:none;
 }
+/* Allow room for English labels. */
+.style-list-box a .name, .style .group .head h3, .style .label-box .head b{
+	letter-spacing:normal;
+}
+.btn.big{font-size:18px}
+.style-list-box{font-size:15px}
+.style-ctrl-box .btn{padding:8px;font-size:12px}
+@media(min-width:1160px){
+	.style-list-box{width:100%}
+	h1{font-size:23px}
+}
+@media(max-width:430px){
+	.style-list-box a{width:50%;padding-right:24px}
+}
+@media(max-width:1160px){h1{margin-right:0}}

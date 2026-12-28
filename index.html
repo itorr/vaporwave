@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>蒸 気 機 - 蒸汽波 - 蒸汽波图片生成器 - 虚拟信号风格化影像后期工具</title>
+<title>Steam Machine - Vaporwave - Vaporwave Image Generator - Simulated Signal Photo Editor</title>
 <link rel="stylesheet" href="document.css?r=20220403">
 <meta name="viewport" content="width=device-width,user-scalable=0">
 </head>
@@ -11,14 +11,14 @@
 	<div class="ctrl-box">
 
 		<!--<label>-->
-			<!--<input type="checkbox" v-model="showStyle">选项-->
+			<!--<input type="checkbox" v-model="showStyle">Options-->
 		<!--</label>-->
 		<div class="output">
 			<img :src="src" v-if="src" :data-wide="style.wide">
 		</div>
 
 		<div class="side-left-box">
-			<h1>蒸 気 機</h1>
+			<h1>Steam Machine</h1>
 			<div class="style-list-box">
 				<div class="global-style-list">
 					<a v-for="_style in styles"
@@ -29,7 +29,7 @@
 					</a>
 				</div>
 				<div class="user-style-list" v-if="userStyles.length">
-					<h4>个人预设</h4>
+					<h4>My Presets</h4>
 					<a v-for="_style in userStyles"
 					   :class="{active:_style.name === style.name}"
 					   @click="setStyle(_style)">
@@ -38,7 +38,7 @@
 					</a>
 				</div>
 				<div class="user-style-list" v-if="globalStyles.length">
-					<h4>公共预设</h4>
+					<h4>Public Presets</h4>
 					<a v-for="_style in globalStyles"
 					   :class="{active:_style.name === style.name}"
 					   @click="setStyle(_style)">
@@ -53,93 +53,93 @@
 		<div class="img-list" @scroll="imagesScroll">
 			<img v-for="image,index in images"
 				:key="index"
-			     crossOrigin="Anonymous"
+			     :crossorigin="imageCrossOrigin"
 			     :src="image.show ? imageBaseURi + image.src : null"
 			     @click="setImageAndDraw"
 			     @load="index===0 && setImageAndDraw($event)">
 		</div>
 		<div class="side-right-box">
 			<div class="btn-box">
-				<a class="btn big wire" @click="chooseFile">打开图像</a>
-				<button @click="output()" class="btn big">导出图像</button>
+				<a class="btn big wire" @click="chooseFile">Open Image</a>
+				<button @click="output()" class="btn big">Export Image</button>
 			</div>
 			<div class="style" v-if="showStyle">
 				<div class="group">
 					<div class="body content">
-						<h2>📹「 蒸 気 機 」</h2>
-						<p>虚拟信号蒸汽波风格化影像后期工具。</p>
-						<p>通过抽象虚拟信号影像展现过程中的各种可能性、实现了九十年代影像风格的重现。</p>
+						<h2>📹 Steam Machine</h2>
+						<p>A vaporwave photo editor that simulates video signals.</p>
+						<p>Recreate the look of 1990s video by experimenting with the ways a signal can distort an image.</p>
 						<p>
-							全做：<a href="https://weibo.com/reiove" target="_blank">@卜卜口</a>
+							Created by <a href="https://weibo.com/reiove" target="_blank">@卜卜口</a>
 							/
-							反馈：<a href="https://github.com/itorr/vaporwave" target="_blank">GitHub</a>
+							Feedback on <a href="https://github.com/itorr/vaporwave" target="_blank">GitHub</a>
 							/
-							打赏：<a href="https://lab.magiconch.com/nbnhhsh/sponsor.png" target="_blank">二维码</a>
+							Donate via <a href="https://lab.magiconch.com/nbnhhsh/sponsor.png" target="_blank">QR code</a>
 						</p>
-						<p>这是一个寻找影像风格化手段的过程中整理出的产物，没找到理想的工具所以自己整了个轮子。</p>
-						<p>旨在通过 <b>参数化</b>、<b>可视化</b> 来提升影像风格化的摸索效率。</p>
+						<p>I built this while exploring different ways to stylize photos. I couldn’t find a tool that did what I wanted, so I made my own.</p>
+						<p>Use the <b>adjustable controls</b> and <b>live preview</b> to try out new looks quickly.</p>
 						<p class="pink">
-							<span class="line">点击<b class="line cur" @click="chooseFile">打开图像</b>即可使用本工具，</span>
-							<span class="line">同时支持<b>拖拽</b>及<b>粘贴</b>图片。</span>
-						</p>
-						<p class="pink">
-							无法保存的情况请使用自带浏览器！！
+							<span class="line">Click <b class="line cur" @click="chooseFile">Open Image</b> to start.</span>
+							<span class="line">You can also <b>drag and drop</b> or <b>paste</b> an image.</span>
 						</p>
 						<p class="pink">
-							在本工具内打开的图像不会上传到服务器。<br>
-							<del>根据 EXIF 旋转图像功能还没写。</del>
+							If saving fails, try your device’s default browser.
+						</p>
+						<p class="pink">
+							Opening an image keeps it on your device. Sharing a preset uploads a preview.<br>
+							<del>Support for EXIF  rotation is still on my to-do list.</del>
 						</p>
 
-						<p>大家在摸索到理想的画面风格时，可以通过 <b class="line cur" @click="postStyle">提交成为公共预设</b> 功能分享预设给大家。</p>
+						<p>Once you find a look you like, click <b class="line cur" @click="postStyle">Submit Public Preset</b> to share it.</p>
 						<p>
-							<span class="line">预设名称限制为 <b title="/^[\u0800-\u9fa5]+$/">四字中日文</b> <del>不需要加空格</del>，</span>
-							<span class="line">提交的预设经审核通过即可显示。</span>
+							<span class="line">Public preset names must use <b title="/^[\u0800-\u9fa5]+$/">four Chinese or Japanese characters</b> <del>without spaces</del>.</span>
+							<span class="line">Approved presets appear in the public list.</span>
 						</p>
 						<p>
-							如需高质量影像，可勾选
-							<label><input type="checkbox" v-model="style.sizeOrigin">原始尺寸处理</label>
+							For higher resolution, select
+							<label><input type="checkbox" v-model="style.sizeOrigin">Use original size</label>
 						</p>
-						<p>有适合当样图的影像可以 <b class="line cur" @click="uploadCapture">点这里上传</b> 授权我！</p>
+						<p>Have a photo we could use as a sample?  <b class="line cur" @click="uploadCapture">Upload it here</b>  to grant permission!</p>
 						<p>
-							有适合抽象的概念可以和我说，不一定能做 🤔<br>
-							有什么建议都可以和我说，不一定听 😠
+							Tell me what else you’d like to simulate. No promises I can build it! 🤔<br>
+							Suggestions welcome. I might even listen! 😠
 						</p>
 						<p>
-							← 最左面是公共预设列表，现在是我的一些预设<br>
-							↙ 网面下缘是样图列表，可以配合预设预览风格<br>
-							↓ 往下滚动是选项设置列表，最下可保存和分享
+							← The list on the left starts with my presets.<br>
+							↙ Try presets on the sample images along the bottom.<br>
+							↓ Scroll down to adjust settings, then save or share at the bottom.
 						</p>
 					</div>
 				</div>
 				<div class="group">
 					<div class="head">
-						<h3>基礎設置</h3>
+						<h3>Basic Adjustments</h3>
 					</div>
 					<div class="body">
 						<div class="label-box">
 							<div class="head">
-								<b>画面亮度</b>
+								<b>Brightness</b>
 								<span v-text="style.light"></span>
 							</div>
 							<input type="range" v-model.number="style.light"  min="0" max="4" step="0.01">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>画面反差</b>
+								<b>Contrast</b>
 								<span v-text="style.contrast"></span>
 							</div>
 							<input type="range" v-model.number="style.contrast"  min="0" max="4" step="0.01">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>暗部褪色</b>
+								<b>Fade shadows</b>
 								<span v-text="style.darkFade"></span>
 							</div>
 							<input type="range" v-model.number="style.darkFade"  min="0" max="128" step="1">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>亮部褪色</b>
+								<b>Fade highlights</b>
 								<span v-text="style.brightFade"></span>
 							</div>
 							<input type="range" v-model.number="style.brightFade"  min="0" max="128" step="1">
@@ -148,40 +148,40 @@
 				</div>
 				<div class="group">
 					<div class="head">
-						<h3>顏色設置</h3>
+						<h3>Color</h3>
 					</div>
 					<div class="body">
 						<div class="label-box">
 							<div class="head">
-								<b>紫鲜艳度</b>
+								<b>Purple vibrance</b>
 								<span v-text="style.vividU"></span>
 							</div>
 							<input type="range" v-model.number="style.vividU" min=".1" max="4" step="0.01">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>青鲜艳度</b>
+								<b>Cyan vibrance</b>
 								<span v-text="style.vividV"></span>
 							</div>
 							<input type="range" v-model.number="style.vividV" min=".1" max="4" step="0.01">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>紫色偏移</b>
+								<b>Purple shift</b>
 								<span v-text="style.shiftU"></span>
 							</div>
 							<input type="range" v-model.number="style.shiftU" min="-200" max="200" step="1">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>青色偏移</b>
+								<b>Cyan shift</b>
 								<span v-text="style.shiftV"></span>
 							</div>
 							<input type="range" v-model.number="style.shiftV" min="-200" max="200" step="1">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>色彩断层</b>
+								<b>Color banding</b>
 								<span v-text="style.level"></span>
 							</div>
 							<input type="range" v-model.number="style.level"  min="1" max="255" step="1">
@@ -191,20 +191,20 @@
 				</div>
 				<div class="group">
 					<div class="head">
-						<h3>效果設置</h3>
+						<h3>Effects</h3>
 					</div>
 					<div class="body">
 
 						<div class="label-box">
 							<div class="head">
-								<b>横向偏移</b>
+								<b>Horizontal offset</b>
 								<span v-text="style.shiftX"></span>
 							</div>
 							<input type="range" v-model.number="style.shiftX" min="0" max="1000" step="1">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>纵向偏移</b>
+								<b>Vertical offset</b>
 								<span v-text="style.shiftY"></span>
 							</div>
 							<input type="range" v-model.number="style.shiftY" min="0" max="1000" step="1">
@@ -213,7 +213,7 @@
 
 						<div class="label-box">
 							<div class="head">
-								<b>信息置换</b>
+								<b>Data displacement</b>
 								<span v-text="style.replace"></span>
 							</div>
 							<input type="range" v-model.number="style.replace" min="0" max="3" step="1">
@@ -221,7 +221,7 @@
 						<!--
 						<div class="label-box">
 							<div class="head">
-								<b>信号偏移</b>
+								<b>Signal shift</b>
 								<span v-text="style.yuv420Noise"></span>
 							</div>
 							<input type="range" v-model.number="style.yuv420Noise" min="1" max="2" step="0.01">
@@ -229,24 +229,24 @@
 						-->
 						<!--<div class="label-box">-->
 							<!--<div class="head">-->
-								<!--<b>整倍偏移</b>-->
+								<!--<b>Integer offset</b>-->
 								<!--<span v-text="style.yuv420Noise"></span>-->
 							<!--</div>-->
 							<!--<input type="range" v-model.number="style.yuv420Noise" min="1" max="8" step="1">-->
 						<!--</div>-->
 
-						<h4>隔行扫描</h4>
+						<h4>Interlacing</h4>
 
 						<div class="label-box">
 							<div class="head">
-								<b>隔行扫描</b>
+								<b>Interlacing</b>
 								<span v-text="style.interlaced"></span>
 							</div>
 							<input type="range" v-model.number="style.interlaced" min="0" max="8" step="1">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>隔行扫描周期</b>
+								<b>Scanline interval</b>
 								<span v-text="style.interlacedLine"></span>
 							</div>
 							<input type="range" v-model.number="style.interlacedLine"
@@ -255,25 +255,25 @@
 
 						<div class="label-box">
 							<div class="head">
-								<b>隔行扫描亮度差</b>
+								<b>Scanline contrast</b>
 								<span v-text="style.interlacedLight"></span>
 							</div>
 							<input type="range" v-model.number="style.interlacedLight" min="0" max="1" step="0.01">
 						</div>
 
 
-						<h4>漂移</h4>
+						<h4>Drift</h4>
 
 						<div class="label-box">
 							<div class="head">
-								<b>横向漂移</b>
+								<b>Horizontal drift</b>
 								<span v-text="style.transposeX"></span>
 							</div>
 							<input type="range" v-model.number="style.transposeX" min="0" max="10" step="0.01">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>横向漂移抛物线</b>
+								<b>Drift curvature</b>
 								<span v-text="style.transposePow"></span>
 							</div>
 							<input type="range" v-model.number="style.transposePow"
@@ -282,7 +282,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>横向漂移杂讯</b>
+								<b>Drift noise</b>
 								<span v-text="style.transposeNoise"></span>
 							</div>
 							<input type="range" v-model.number="style.transposeNoise"
@@ -295,14 +295,14 @@
 				</div>
 				<div class="group">
 					<div class="head">
-						<h3>质量設置</h3>
+						<h3>Quality</h3>
 					</div>
 					<div class="body">
 
 
 						<div class="label-box">
 							<div class="head">
-								<b>像素合并</b>
+								<b>Pixel merging</b>
 								<span v-text="style.zoom"></span>
 							</div>
 							<input type="range" v-model.number="style.zoom"   min="1" max="20" step="0.01">
@@ -310,21 +310,21 @@
 
 						<div class="label-box">
 							<div class="head">
-								<b>信号质量</b>
+								<b>Signal quality</b>
 								<span v-text="style.quality"></span>
 							</div>
 							<input type="range" v-model.number="style.quality" min="0" max="1" step="0.05">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>信号噪声</b>
+								<b>Signal noise</b>
 								<span v-text="style.lightNoise"></span>
 							</div>
 							<input type="range" v-model.number="style.lightNoise" min="0" max="500" step="1">
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>胶片颗粒</b>
+								<b>Film grain</b>
 								<span v-text="style.darkNoise"></span>
 							</div>
 							<input type="range" v-model.number="style.darkNoise" min="0" max="500" step="1">
@@ -334,18 +334,18 @@
 
 				<div class="group">
 					<div class="head">
-						<h3>變形設置</h3>
+						<h3>Transform</h3>
 					</div>
 					<div class="body">
 						<div class="label-box" style="padding:0 0 6px 0;">
-							<b>原始尺寸</b>
+							<b>Original size</b>
 
 							<label>
-								<input type="checkbox" v-model="style.sizeOrigin">原始尺寸处理（性能差）
+								<input type="checkbox" v-model="style.sizeOrigin">Use original size (slower)
 							</label>
 						</div>
 						<div class="label-box" style="padding:10px 0;">
-							<b>画幅比例</b>
+							<b>Aspect ratio</b>
 							<label>
 								<input type="radio" v-model="style.wide" value="4:3" :disabled="style.sizeOrigin">4:3
 							</label>
@@ -360,21 +360,21 @@
 							</label>
 						</div>
 						<div class="label-box" style="padding:10px 0;">
-							<b>拉伸方案</b>
+							<b>Resize mode</b>
 							<label>
-								<input type="radio" v-model="style.fit" value="cover" :disabled="style.sizeOrigin">填充
+								<input type="radio" v-model="style.fit" value="cover" :disabled="style.sizeOrigin">Cover
 							</label>
 							<label>
-								<input type="radio" v-model="style.fit" value="contain" :disabled="style.sizeOrigin">完整
+								<input type="radio" v-model="style.fit" value="contain" :disabled="style.sizeOrigin">Contain
 							</label>
 							<label>
-								<input type="radio" v-model="style.fit" value="fill" :disabled="style.sizeOrigin">拉伸
+								<input type="radio" v-model="style.fit" value="fill" :disabled="style.sizeOrigin">Stretch
 							</label>
 						</div>
 						<div class="label-box">
 							<div class="label-box">
 								<div class="head">
-									<b>比例变形</b>
+									<b>Aspect distortion</b>
 									<span v-text="style.ratio"></span>
 								</div>
 								<input type="range" v-model.number="style.ratio"
@@ -384,7 +384,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>边缘偏差</b>
+								<b>Edge offset</b>
 								<span v-text="style.border"></span>
 							</div>
 							<input type="range" v-model.number="style.border" min="0" max="30" step="0.1">
@@ -395,19 +395,19 @@
 
 				<div class="group">
 					<div class="head">
-						<h3>水印設置</h3>
+						<h3>Watermark</h3>
 					</div>
 					<div class="body">
 						<div class="label-box" style="padding:0 0 10px 0;">
 							<label style="display:inline-block;margin-right:1em;">
-								<input type="checkbox" v-model="style.watermark">显示蒸汽机水印
+								<input type="checkbox" v-model="style.watermark">Show Steam Machine watermark
 							</label>
 							<button class="btn-min" @click="setLogoFromFile"
-							        :disabled="!style.watermark">选择水印</button>
+							        :disabled="!style.watermark">Choose watermark</button>
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>水平位置</b>
+								<b>Horizontal position</b>
 								<span v-text="style.watermarkLeft"></span>
 							</div>
 							<input type="range" v-model.number="style.watermarkLeft"
@@ -416,7 +416,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>垂直位置</b>
+								<b>Vertical position</b>
 								<span v-text="style.watermarkTop"></span>
 							</div>
 							<input type="range" v-model.number="style.watermarkTop"
@@ -425,7 +425,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>透明度</b>
+								<b>Opacity</b>
 								<span v-text="style.watermarkAlpha"></span>
 							</div>
 							<input type="range" v-model.number="style.watermarkAlpha"
@@ -434,7 +434,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>盖印比例</b>
+								<b>Scale</b>
 								<span v-text="style.watermarkSize"></span>
 							</div>
 							<input type="range" v-model.number="style.watermarkSize"
@@ -443,12 +443,12 @@
 						</div>
 						<div class="label-box" style="padding:10px 0;">
 							<label>
-								<input type="checkbox" v-model="style.styleName">显示预设名
+								<input type="checkbox" v-model="style.styleName">Show preset name
 							</label>
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>水平位置</b>
+								<b>Horizontal position</b>
 								<span v-text="style.styleLeft"></span>
 							</div>
 							<input type="range" v-model.number="style.styleLeft"
@@ -457,7 +457,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>垂直位置</b>
+								<b>Vertical position</b>
 								<span v-text="style.styleTop"></span>
 							</div>
 							<input type="range" v-model.number="style.styleTop"
@@ -466,7 +466,7 @@
 						</div>
 						<div class="label-box">
 							<div class="head">
-								<b>盖印比例</b>
+								<b>Scale</b>
 								<span v-text="style.styleSize"></span>
 							</div>
 							<input type="range" v-model.number="style.styleSize"
@@ -477,42 +477,42 @@
 				</div>
 				<div class="group">
 					<div class="head">
-						<h3>其他設置</h3>
+						<h3>Other Settings</h3>
 					</div>
 					<div class="body">
 						<div class="label-box" style="padding:4px 0;">
 							<label>
-								<input type="checkbox" v-model="style.sharpen">强调线条
+								<input type="checkbox" v-model="style.sharpen">Enhance edges
 							</label>
 							<label>
-								<input type="checkbox" v-model="style.snow">切断信号
+								<input type="checkbox" v-model="style.snow">Signal loss
 							</label>
 							<label>
-								<input type="checkbox" v-model="style.invertLight">颠倒黑白
+								<input type="checkbox" v-model="style.invertLight">Invert brightness
 							</label>
 						</div>
 
 
 						<div class="label-box" style="padding:10px 0;">
-							<b>线条方案</b>
+							<b>Edge filter</b>
 							<label>
-								<input type="radio" v-model="style.convoluteName" value="右倾" :disabled="!style.sharpen">右倾
+								<input type="radio" v-model="style.convoluteName" value="&#21491;&#20542;" :disabled="!style.sharpen">Tilt right
 							</label>
 							<label>
-								<input type="radio" v-model="style.convoluteName" value="左倾" :disabled="!style.sharpen">左倾
+								<input type="radio" v-model="style.convoluteName" value="&#24038;&#20542;" :disabled="!style.sharpen">Tilt left
 							</label>
 							<label>
-								<input type="radio" v-model="style.convoluteName" value="桑拿" :disabled="!style.sharpen">桑拿
+								<input type="radio" v-model="style.convoluteName" value="&#26705;&#25343;" :disabled="!style.sharpen">Sauna
 							</label>
 							<label>
-								<input type="radio" v-model="style.convoluteName" value="浮雕" :disabled="!style.sharpen">浮雕
+								<input type="radio" v-model="style.convoluteName" value="&#28014;&#38613;" :disabled="!style.sharpen">Emboss
 							</label>
 
 						</div>
 						<!--
 						<div class="label-box" style="padding:4px 0;">
 							<label>
-								<input type="checkbox" v-model="style.none">对比原图
+								<input type="checkbox" v-model="style.none">Compare with original
 							</label>
 						</div>
 						-->
@@ -522,8 +522,8 @@
 				<div class="group">
 					<div class="body">
 						<div class="label-box style-ctrl-box">
-							<button @click="addStyle" class="btn wire">创建个人预设</button>
-							<button @click="postStyle" class="btn wire">提交成为公共预设</button>
+							<button @click="addStyle" class="btn wire">Save Personal Preset</button>
+							<button @click="postStyle" class="btn wire">Submit Public Preset</button>
 						</div>
 					</div>
 				</div>
@@ -534,7 +534,7 @@
 
 </div>
 
-<script src="/vue.2.6.11.min.js"></script>
+<script src="./vue.2.6.11.min.js"></script>
 <script src="vaporwave.js"></script>
 <script src="styles.js"></script>
 <script src="images.js"></script>
