@@ -1,7 +1,7 @@
 /**
  * @author itorr<https://github.com/itorr>
  * @date 2020-04-08
- * @Description 蒸汽波风格化处理
+ * @Description Vaporwave image processing
  * */
 
 const rgb2yuv = (r,g,b)=>{
@@ -44,29 +44,29 @@ const yuv2rgb = (y,u,v)=>{
 const randRange =(a,b)=>Math.floor(Math.random()*(b-a)+a);
 
 const Convolutes = {
-	'右倾':[
+	'\u53f3\u503e':[
 		0, -1,  0,
 		-1, 2,  2,
 		0, -1,  0
 	],
-	'左倾':[
+	'\u5de6\u503e':[
 		0, -1,  0,
 		3,  2, -2,
 		0, -1,  0
 	],
-	'桑拿':[
+	'\u6851\u62ff':[
 		1/9, 1/9, 1/9,
 		1/9, 1/9, 1/9,
 		1/9, 1/9, 1/9
 	],
-	// '桑拿':[
+	// '\u6851\u62ff':[
 	// 	1/25,1/25,1/25,1/25,1/25,
 	// 	1/25,1/25,1/25,1/25,1/25,
 	// 	1/25,1/25,1/25,1/25,1/25,
 	// 	1/25,1/25,1/25,1/25,1/25,
 	// 	1/25,1/25,1/25,1/25,1/25,
 	// ],
-	'浮雕':[
+	'\u6d6e\u96d5':[
 		1,1,1,
 		1,1,-1,
 		-1,-1,-1
@@ -173,7 +173,7 @@ const vaporwave = (img, config, callback)=>{
 		scale = scale * config.ratio;
 		oriScale = oriScale / config.ratio;
 
-		if(oriScale > scale){ //原图更宽
+		if(oriScale > scale){ //Source is wider
 			setWidth  = _width;
 			setHeight = _width / oriScale;
 			setTop  = ( _height - setHeight )/2;
@@ -298,7 +298,7 @@ const vaporwave = (img, config, callback)=>{
 		if(config.sharpen){
 			pixel = convolute(
 				pixel,
-				Convolutes[config.convoluteName]||Convolutes['右倾']
+				Convolutes[config.convoluteName]||Convolutes['\u53f3\u503e']
 			);
 			pixelData = pixel.data;
 		}
@@ -331,7 +331,7 @@ const vaporwave = (img, config, callback)=>{
 				pixelData[i+2],
 			);
 
-			// UV 漂移
+			// UV drift
 			yuv = UVshifting(yuv,config);
 
 			pixelData[i                 ] = yuv[0];
@@ -347,7 +347,7 @@ const vaporwave = (img, config, callback)=>{
 		const s = Math.sqrt(p);
 		let maxX = Math.floor(_width/s);
 		let maxY = Math.floor(_height/s);
-		const lineP = Math.floor(config.yuv420Noise * 4 * _width); //一排像素数
+		const lineP = Math.floor(config.yuv420Noise * 4 * _width); //Pixels per row
 		const pixelLength= pixelData.length;
 
 		for(let x=0;x < maxX;x++){
@@ -455,7 +455,7 @@ const vaporwave = (img, config, callback)=>{
 		let halt = config.darkNoise/2;
 		for (let i = 0; i < pixelData.length; i +=4) {
 			pixelData[i] = pixelData[i] + (randRange(0,config.darkNoise) - halt) * (255 - pixelData[i])/255;
-			//噪声在亮部不那么明显
+			//Noise is less visible in highlights
 		}
 	}
 
